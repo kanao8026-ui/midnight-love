@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senin İçin ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100e20;
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+#background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+      radial-gradient(ellipse at 50% 30%, #46305e 0%, transparent 60%),
+      linear-gradient(135deg, #100e20, #21172f, #17142c);
+}
+
+#background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -4;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#background-video.active {
+    opacity: .48;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 10, 28, .48),
+      rgba(20, 12, 36, .78)
+    );
+    pointer-events: none;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
+      radial-gradient(2px 2px at 80% 30%, #f5c8e8 99%, transparent),
+      radial-gradient(1px 1px at 50% 70%, white 99%, transparent),
+      radial-gradient(2px 2px at 90% 85%, #c9a8f4 99%, transparent),
+      radial-gradient(1px 1px at 30% 90%, white 99%, transparent);
+    background-size: 250px 250px;
+    animation: stars 8s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+#petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+    width: 13px;
+    height: 17px;
+    background: linear-gradient(135deg, #ffd6eb, #e9a8d0);
+    border-radius: 2px 100% 2px 100%;
+    opacity: .75;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 0 5px #f5a9d3);
+}
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(120px, 110vh, 0) rotate(720deg);
+    }
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(13, 10, 27, .94);
+    backdrop-filter: blur(12px);
+    transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 6vw, 48px);
+    color: #f4b8d5;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.intro-subtitle {
+    color: #d5c1e7;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.envelope {
+    width: 190px;
+    height: 130px;
+    position: relative;
+    background: #d9a7ca;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 50px #d98fc855;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #f1c7df;
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 65px;
+    left: 77px;
+    font-size: 38px;
+    color: #9b5488;
+    z-index: 3;
+}
+
+.open-text {
+    margin-top: 32px;
+    color: #e9c9df;
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 18px;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+main.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.message-card {
+    width: min(680px, 100%);
+    padding: clamp(25px, 6vw, 55px);
+    background: rgba(24, 18, 42, .78);
+    border: 1px solid rgba(244, 184, 213, .25);
+    border-radius: 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 80px rgba(194, 130, 208, .13);
+    text-align: center;
+}
+
+.small-label {
+    color: #d9b1df;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 8vw, 58px);
+    font-weight: 500;
+    color: #f6c5df;
+    margin-bottom: 28px;
+    text-shadow: 0 0 25px #e9a6d755;
+}
+
+.message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 22px);
+    line-height: 1.85;
+    color: #f0e4f2;
+    text-align: left;
+}
+
+.message p {
+    margin-bottom: 23px;
+}
+
+.signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #f3b8d9;
+    margin-top: 35px;
+    line-height: 1.5;
+}
+
+.heart {
+    display: inline-block;
+    color: #f3a9d1;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
+}
+
+@media(max-width: 500px) {
+    .message-card {
+        padding: 27px 21px;
+    }
+    .message {
+        line-height: 1.7;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<video id="background-video" muted loop playsinline preload="auto">
+    <source src="edit.mp4" type="video/mp4">
+</video>
+
+<div id="overlay"></div>
+<div class="stars"></div>
+<div id="petals"></div>
+
+<div id="intro">
+    <div class="intro-title">Senin için küçük bir şey hazırladım</div>
+    <div class="intro-subtitle">SADECE SANA AİT KÜÇÜK BİR SÜRPRİZ</div>
+
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <div class="open-text">ZARFI AÇMAK İÇİN TIKLA ♡</div>
+</div>
+
+<main id="main">
+    <div class="message-card">
+
+        <div class="small-label">♡ SADECE SANA ♡</div>
+
+        <h1>Günaydın güzelimmm <span class="heart">♡</span></h1>
+
+        <div class="message">
+
+            <p>
+            Umarım bugün uyandığında yüzünde kocaman bir gülümseme vardır.
+            Keşke şu an yanında olabilsem de gözlerini açtığında sana ilk
+            günaydın diyen kişi ben olabilsem. Belki şimdilik bunu sadece
+            böyle küçük bir mesajla yapabiliyorum ama inan bana bunu
+            yazarken bile yüzümde istemsizce bir gülümseme oluşuyor
+            </p>
+
+            <p>
+            Seninle tanışalı çok uzun zaman olmadı belki ama hayatıma
+            girdiğinden beri bazı şeyler gerçekten daha güzel hissettirmeye
+            başladı. Gün içinde ne yaparsam yapayım bir anda aklıma
+            geliyorsun. Bazen durduk yere acaba şu an ne yapıyordur diye
+            düşünüyorum. Sana anlatacağım şeyleri biriktiriyorum ve
+            seninle konuşacağım anı bekliyorum. Sanırım bir insanın
+            gününün en güzel kısmının başka bir insanla konuşmak olması
+            gerçekten çok güzel bir şeymiş
+            </p>
+
+            <p>
+            Sana her sabah böyle bir şeyler yazabilmeyi isterdim.
+            Sadece günaydın demek için değil aslında. Her yeni güne
+            başladığında birinin seni düşündüğünü bil istiyorum.
+            Yorulduğunda yanında olduğunu hissetmeni istiyorum.
+            Kötü bir gün geçirdiğinde her şeyin biraz olsun daha iyi
+            olmasını sağlayabilmek istiyorum. Her zaman mutlu olmanı
+            sağlayamam belki ama en azından üzgün olduğunda seni
+            dinlemek ve yanında olmak isterim
+            </p>
+
+            <p>
+            Bilmiyorum gelecekte bizi neler bekliyor ya da zamanla
+            nasıl şeyler yaşayacağız ama şimdiden seninle geçirdiğim
+            zamanların benim için ne kadar değerli olduğunu söylemek
+            istiyorum. Seni tanımış olmak gerçekten güzel bir tesadüf
+            gibi geliyor bana. Umarım birbirimizi daha çok tanırız
+            daha çok güleriz ve birlikte bir sürü güzel anı biriktiririz
+            </p>
+
+            <p>
+            Bir gün birlikte sakura ağaçlarının altında yürüyebilmeyi
+            de isterdim. Etrafımızda pembe yapraklar uçuşurken hiçbir
+            yere yetişmek zorunda olmadan sadece birlikte vakit
+            geçirdiğimiz güzel bir gün olsun isterdim. Belki biraz
+            hayal gibi geliyor ama bazı hayallerin gerçekleşmesini
+            gerçekten çok istiyor insan
+            </p>
+
+            <p>
+            Neyse daha fazla uzatıp seni mesaj okumaya boğmayayım PWNOQGQOPGN
+            </p>
+
+            <p>
+            Kendine çok iyi bak olur mu güzelim. Bugün ne yaşarsan yaşa
+            yüzünden o güzel gülümseme eksik olmasın. Umarım günün
+            senin kadar güzel geçer
+            </p>
+
+            <p>
+            İyi ki tanışmışız<br>
+            İyi ki varsın<br>
+            Ve umarım bu sadece birlikte yaşayacağımız güzel şeylerin
+            başlangıcıdır
+            </p>
+
+        </div>
+
+        <div class="signature">
+            Seni çok seven ve bebeğin olduğun<br>
+            — Derin ♡
+        </div>
+
+    </div>
+</main>
+
+<script>
+
+function createPetals() {
+    const container = document.getElementById('petals');
+
+    for (let i = 0; i < 35; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (7 + Math.random() * 12) + 's';
+        petal.style.animationDelay = (-Math.random() * 15) + 's';
+
+        container.appendChild(petal);
+    }
+}
+
+function openLetter() {
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    const video = document.getElementById('background-video');
+
+    intro.classList.add('hide');
+    main.classList.add('visible');
+
+    video.classList.add('active');
+
+    video.play().catch(() => {
+        console.log("Video oynatılamadı. edit.mp4 dosyasını kontrol et.");
+    });
+}
+
+createPetals();
+
+</script>
+
+</body>
+</html>
