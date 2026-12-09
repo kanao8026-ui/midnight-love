@@ -35,16 +35,17 @@ body {
 }
 
 #background-video.active {
-    opacity: .43;
+    opacity: .75;
 }
 
 .overlay {
     position: fixed;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(8,7,25,.35), rgba(12,8,32,.78)),
-        radial-gradient(circle at 50% 45%, transparent, rgba(5,4,20,.65));
+        linear-gradient(180deg, rgba(8,7,25,.12), rgba(12,8,32,.48)),
+        radial-gradient(circle at 50% 45%, transparent, rgba(5,4,20,.35));
     z-index: -2;
+    pointer-events: none;
 }
 
 .stars {
@@ -82,7 +83,7 @@ body {
 }
 
 .small-title {
-    color: #e9c5ff;
+    color: #f0d4ff;
     font-size: 11px;
     letter-spacing: 5px;
     margin-bottom: 35px;
@@ -96,7 +97,7 @@ body {
     cursor: pointer;
     background: #a66da8;
     border-radius: 5px;
-    box-shadow: 0 0 55px rgba(207,135,255,.35);
+    box-shadow: 0 0 55px rgba(207,135,255,.5);
     transition: transform .4s ease;
 }
 
@@ -130,17 +131,19 @@ body {
     font-size: 30px;
     font-weight: 400;
     margin-bottom: 15px;
+    text-shadow: 0 2px 15px #10091e;
 }
 
 .intro p {
-    color: #c9bad7;
+    color: #e5d5ed;
     font-size: 14px;
     letter-spacing: 1px;
+    text-shadow: 0 2px 10px #10091e;
 }
 
 .open-hint {
     margin-top: 30px;
-    color: #e7c2f5;
+    color: #f0d4ff;
     font-size: 11px;
     letter-spacing: 3px;
     animation: pulse 2s infinite;
@@ -172,16 +175,16 @@ body {
     width: 100%;
     max-width: 720px;
     padding: 45px 42px;
-    background: rgba(17,13,39,.73);
-    border: 1px solid rgba(221,174,255,.22);
+    background: rgba(17,13,39,.84);
+    border: 1px solid rgba(221,174,255,.3);
     border-radius: 18px;
-    backdrop-filter: blur(13px);
-    box-shadow: 0 0 70px rgba(135,77,180,.13);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 70px rgba(135,77,180,.2);
 }
 
 .top-label {
     text-align: center;
-    color: #d8a9f0;
+    color: #e5bafa;
     font-size: 10px;
     letter-spacing: 5px;
     margin-bottom: 25px;
@@ -197,7 +200,7 @@ body {
 }
 
 .letter-content {
-    color: #e4d9ed;
+    color: #f0e6f5;
     font-size: 14px;
     line-height: 2;
     white-space: pre-line;
@@ -262,7 +265,7 @@ body {
 
 <body>
 
-<video id="background-video" muted loop playsinline preload="auto">
+<video id="background-video" loop playsinline preload="auto">
     <source src="Download.mp4" type="video/mp4">
 </video>
 
@@ -316,6 +319,8 @@ Ve umarım bu sadece birlikte yaşayacağımız güzel şeylerin başlangıcıd�
 </section>
 
 <script>
+let petalsStarted = false;
+
 function openLetter() {
     const intro = document.getElementById("intro");
     const main = document.getElementById("main");
@@ -324,16 +329,26 @@ function openLetter() {
     intro.style.opacity = "0";
     intro.style.transform = "translateY(-20px)";
 
+    video.muted = false;
+    video.volume = 0.5;
+
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            console.log("Video oynatılamadı veya tarayıcı sesli oynatmayı engelledi.");
+        });
+    }
+
     setTimeout(() => {
         intro.style.display = "none";
         main.classList.add("visible");
-
         video.classList.add("active");
-        video.play().catch(() => {
-            console.log("Video oynatılamadı");
-        });
 
-        startPetals();
+        if (!petalsStarted) {
+            startPetals();
+            petalsStarted = true;
+        }
     }, 900);
 }
 
